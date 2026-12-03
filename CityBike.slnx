@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/docs/">
+    <File Path="testplan.md" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/CityBike.Api/CityBike.Api.csproj" />
     <Project Path="src/CityBike.Core/CityBike.Core.csproj" />
