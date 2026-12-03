@@ -1,5 +1,11 @@
 # CityBike
 
+
+## Code analysis tool
+
+```
+dotnet build src/CityBike.Core --no-incremental -tl:off -clp:NoSummary > docs/analys-fore.txt
+```
 ## Tests
 
 ```
