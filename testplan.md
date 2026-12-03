@@ -9,7 +9,7 @@ Syftet med citybike tripservice är att ge användare möjlighet att planera och
 | Batteriet tar slut under en resa | 4 | 2 | 8 |
 | Dataläcka | 4 | 5 | 20 |
 | Kunded undviker betalning | 2 | 2 | 4 |
-
+| Oförutsebar händelse vi missade i testen | 3 | 2 | 6 |
 ## Testnivåer och verktyg
 ## Spårbarhet (T1 till T6)
 ## Miljö och data
