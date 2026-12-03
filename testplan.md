@@ -8,6 +8,7 @@ Syftet med citybike tripservice är att ge användare möjlighet att planera och
 | Kund blir debiterad två eller mer gånger för samma resa | 3 | 3 | 9 |
 | Batteriet tar slut under en resa | 4 | 2 | 8 |
 | Dataläcka | 4 | 5 | 20 |
+| Kunded undviker betalning | 2 | 2 | 4 |
 
 ## Testnivåer och verktyg
 ## Spårbarhet (T1 till T6)
