@@ -15,6 +15,10 @@ Syftet med citybike tripservice är att ge användare möjlighet att planera och
 xUnit
 Moq
 dotnet-reportgenerator-globaltool
+
+Enhetstest
+Integrationstest
+Systemtest
 ## Spårbarhet (T1 till T6)
 ## Miljö och data
 ## Roller och tidplan
