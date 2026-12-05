@@ -6,16 +6,25 @@ namespace CityBike.Tests;
 
 public class TripServiceT5Tests : TripServiceTestBase
 {
+    // 10 kr + 18 påbörjade minuter × 2,50 kr enligt P1 till P3
+    private const decimal PriceFor18Minutes = 55m;
+
+    private readonly Trip _trip;
+
+    public TripServiceT5Tests()
+    {
+        _trip = GivenTrip();
+        GivenNow(TimeSpan.FromMinutes(18));
+    }
+
     [Fact]
     public void EndTrip_PaymentFails_ReturnsPaymentFailed()
     {
         // Arrange
-        GivenTrip();
-        GivenNow(TimeSpan.FromMinutes(18));
-        Payments.Setup(p => p.Charge(42, 55m)).Returns(false);
+        Payments.Setup(p => p.Charge(_trip.CustomerId, PriceFor18Minutes)).Returns(false);
 
         // Act
-        EndTripResult result = Service.EndTrip(1);
+        EndTripResult result = Service.EndTrip(_trip.Id);
 
         // Assert
         Assert.Equal(EndTripResult.PaymentFailed, result);
@@ -25,16 +34,14 @@ public class TripServiceT5Tests : TripServiceTestBase
     public void EndTrip_PaymentFails_TripIsNotSavedAsEnded()
     {
         // Arrange
-        Trip trip = GivenTrip();
-        GivenNow(TimeSpan.FromMinutes(18));
-        Payments.Setup(p => p.Charge(42, 55m)).Returns(false);
+        Payments.Setup(p => p.Charge(_trip.CustomerId, PriceFor18Minutes)).Returns(false);
 
         // Act
-        Service.EndTrip(1);
+        Service.EndTrip(_trip.Id);
 
         // Assert
-        Assert.Null(trip.EndedAtUtc);
-        Assert.Null(trip.Price);
+        Assert.Null(_trip.EndedAtUtc);
+        Assert.Null(_trip.Price);
         Trips.Verify(r => r.Save(It.Is<Trip>(t => t.EndedAtUtc != null)), Times.Never());
     }
 
@@ -42,15 +49,13 @@ public class TripServiceT5Tests : TripServiceTestBase
     public void EndTrip_PaymentFailsThenSucceeds_SecondAttemptCompletes()
     {
         // Arrange
-        GivenTrip();
-        GivenNow(TimeSpan.FromMinutes(18));
-        Payments.SetupSequence(p => p.Charge(42, 55m))
+        Payments.SetupSequence(p => p.Charge(_trip.CustomerId, PriceFor18Minutes))
             .Returns(false)
             .Returns(true);
 
         // Act
-        EndTripResult firstAttempt = Service.EndTrip(1);
-        EndTripResult secondAttempt = Service.EndTrip(1);
+        EndTripResult firstAttempt = Service.EndTrip(_trip.Id);
+        EndTripResult secondAttempt = Service.EndTrip(_trip.Id);
 
         // Assert
         Assert.Equal(EndTripResult.PaymentFailed, firstAttempt);
@@ -61,14 +66,27 @@ public class TripServiceT5Tests : TripServiceTestBase
     public void EndTrip_PaymentFails_ChargesCustomerExactlyOnceWithCorrectAmount()
     {
         // Arrange
-        GivenTrip();
-        GivenNow(TimeSpan.FromMinutes(18));
-        Payments.Setup(p => p.Charge(42, 55m)).Returns(false);
+        Payments.Setup(p => p.Charge(_trip.CustomerId, PriceFor18Minutes)).Returns(false);
 
         // Act
-        Service.EndTrip(1);
+        Service.EndTrip(_trip.Id);
 
         // Assert
-        Payments.Verify(p => p.Charge(42, 55m), Times.Once());
+        Payments.Verify(p => p.Charge(_trip.CustomerId, PriceFor18Minutes), Times.Once());
+    }
+
+    [Fact(Skip = "Bugg 2: undantag från betaltjänsten fångas inte och ger inte PaymentFailed, se docs/fynd.md")]
+    public void EndTrip_PaymentClientThrows_ReturnsPaymentFailedAndTripIsNotEnded()
+    {
+        // Arrange
+        Payments.Setup(p => p.Charge(_trip.CustomerId, PriceFor18Minutes))
+            .Throws(new HttpRequestException("Betaltjänsten svarar inte"));
+
+        // Act
+        EndTripResult result = Service.EndTrip(_trip.Id);
+
+        // Assert
+        Assert.Equal(EndTripResult.PaymentFailed, result);
+        Assert.Null(_trip.EndedAtUtc);
     }
 }
