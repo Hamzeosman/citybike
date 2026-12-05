@@ -1,1 +1,17 @@
 # Fynd
+
+## F1: Resan sparas som avslutad trots att betalningen misslyckas
+Regel: T5
+Hittat av: Hamze Osman
+Allvar: Hög
+Status: öppen
+Beskrivning: När betalningen misslyckas returneras PaymentFailed, men resan har redan fått sluttid och pris. Ett nytt försök ger därför AlreadyEnded i stället för att ta betalt, så kunden kan aldrig debiteras för resan.
+Tester: EndTrip_PaymentFails_TripIsNotSavedAsEnded och EndTrip_PaymentFailsThenSucceeds_SecondAttemptCompletes i TripServiceT5Tests (markerade med Skip).
+
+## F2: Undantag från betaltjänsten ger krasch i stället för PaymentFailed
+Regel: T5 (tolkning: ett undantag från betaltjänsten räknas som en misslyckad betalning)
+Hittat av: Hamze Osman, efter granskningskommentar från Edvin Fogelström
+Allvar: Hög
+Status: öppen
+Beskrivning: Om IPaymentClient.Charge kastar ett undantag, till exempel när betaltjänsten inte svarar, fångas det inte i TripService utan går vidare till anroparen. Kunden får inget tydligt besked, och eftersom resan redan har sparats som avslutad (F1) står den kvar som avslutad men obetald.
+Tester: EndTrip_PaymentClientThrows_ReturnsPaymentFailedAndTripIsNotEnded i TripServiceT5Tests (markerat med Skip).
