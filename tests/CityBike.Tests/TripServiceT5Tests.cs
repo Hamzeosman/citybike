@@ -9,7 +9,7 @@ public class TripServiceT5Tests : TripServiceTestBase
     // 10 kr + 18 påbörjade minuter × 2,50 kr enligt P1 till P3
     private const decimal PriceFor18Minutes = 55m;
 
-    private TripServiceT5Tests()
+    public TripServiceT5Tests()
     {
         GivenNow(TimeSpan.FromMinutes(18));
     }
