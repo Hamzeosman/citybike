@@ -5,23 +5,25 @@ namespace CityBike.Tests;
 
 public class TripServiceT6Tests : TripServiceTestBase
 {
-  private TripServiceT6Tests()
+  [Theory(Skip = "Bugg 3: sluttid före starttid ger inte InvalidTrip, se docs/fynd.md")]
+  [InlineData(-2)]
+  [InlineData(-1)]
+  public void EndTrip_StopTimeBeforeStartTime_ReturnsInvalidTrip(int minutesAfterStart)
   {
-    //Starttid sätts till -5 på samtliga tester
-    GivenNow(TimeSpan.FromMinutes(-5));
-  }
+    GivenNow(TimeSpan.FromMinutes(minutesAfterStart));
 
-  [Fact(Skip = "Bugg 3: sluttid före starttid ger inte InvalidTrip, se docs/fynd.md")]
-  public void EndTrip_StopTimeBeforeStartTime_ReturnsInvalidTrip()
-  {
     EndTripResult result = Service.EndTrip(Trip.Id);
 
     Assert.Equal(EndTripResult.InvalidTrip, result);
   }
 
-  [Fact(Skip = "Bugg 3: sluttid före starttid sparar resan och debiterar kunden, se docs/fynd.md")]
-  public void EndTrip_StopTimeBeforeStartTime_DoesNotSaveOrCharge()
+  [Theory(Skip = "Bugg 3: sluttid före starttid sparar resan och debiterar kunden, se docs/fynd.md")]
+  [InlineData(-2)]
+  [InlineData(-1)]
+  public void EndTrip_StopTimeBeforeStartTime_DoesNotSaveOrCharge(int minutesAfterStart)
   {
+    GivenNow(TimeSpan.FromMinutes(minutesAfterStart));
+
     Service.EndTrip(Trip.Id);
 
     Assert.Null(Trip.EndedAtUtc);
