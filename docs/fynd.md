@@ -15,3 +15,11 @@ Allvar: Hög
 Status: öppen
 Beskrivning: Om IPaymentClient.Charge kastar ett undantag, till exempel när betaltjänsten inte svarar, fångas det inte i TripService utan går vidare till anroparen. Kunden får inget tydligt besked, och eftersom resan redan har sparats som avslutad (F1) står den kvar som avslutad men obetald.
 Tester: EndTrip_PaymentClientThrows_ReturnsPaymentFailedAndTripIsNotEnded i TripServiceT5Tests (markerat med Skip).
+
+## F3: Sluttid före starttid ger inte InvalidTrip
+Regel: T6
+Hittat av: Edvin Fogelström
+Allvar: Hög
+Status: öppen
+Beskrivning: Om klockan visar en tid före resans starttid returnerar EndTrip inte InvalidTrip. TripService räknar ut ett pris från en negativ varaktighet, sparar resan som avslutad och debiterar kunden.
+Tester: EndTrip_StopTimeBeforeStartTime_ReturnsInvalidTrip och EndTrip_StopTimeBeforeStartTime_DoesNotSaveOrCharge i TripServiceT6Tests (markerade med Skip).
