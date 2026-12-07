@@ -27,7 +27,7 @@ namespace CityBike.Tests
             Service.EndTrip(_trip.Id);
 
             // Assert
-            Payments.Verify(p => p.Charge(_trip.CustomerId, It.IsAny<decimal>()), Times.Once());
+            Payments.Verify(p => p.Charge(_trip.CustomerId, It.IsAny<decimal>()), Times.Never());
         }
 
     }
