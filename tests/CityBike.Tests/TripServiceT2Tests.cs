@@ -24,9 +24,10 @@ namespace CityBike.Tests
             _trip.EndedAtUtc = DateTime.UtcNow + TimeSpan.FromMinutes(-10);
 
             // Act
-            Service.EndTrip(_trip.Id);
+            var result = Service.EndTrip(_trip.Id);
 
             // Assert
+            Assert.Equal(EndTripResult.AlreadyEnded, result);
             Payments.Verify(p => p.Charge(_trip.CustomerId, It.IsAny<decimal>()), Times.Never());
         }
 
