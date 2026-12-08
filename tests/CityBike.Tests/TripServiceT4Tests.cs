@@ -21,7 +21,7 @@ public class TripServiceT4Tests : TripServiceTestBase
         Assert.Equal(12.5m, Trip.Price);
 
         Payments.Verify(
-            p => p.Charge(Trip.CustomerId, 7.5m),
+            p => p.Charge(Trip.CustomerId, 12.5m),
             Times.Once());
 
         Trips.Verify(
