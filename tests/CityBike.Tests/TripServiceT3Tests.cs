@@ -26,4 +26,21 @@ public class TripServiceT3Tests : TripServiceTestBase
         Assert.Equal(expectedPrice, Trip.Price);
         Payments.Verify(p => p.Charge(Trip.CustomerId, expectedPrice), Times.Once());
     }
+
+    [Theory]
+    [InlineData(5700.1)]
+    [InlineData(5760.0)]
+    [InlineData(5760.1)]
+    [InlineData(9999.99)]
+    public void TripService_P3IfSecondsSurpass250kr_PriceIsCappedAt250kr(double test)
+    {
+        GivenNow(TimeSpan.FromSeconds(test));
+        Payments.Setup(p => p.Charge(Trip.CustomerId, 250m)).Returns(true);
+
+        EndTripResult result = Service.EndTrip(Trip.Id);
+
+        Assert.Equal(EndTripResult.Completed, result);
+        Assert.Equal(250m, Trip.Price);
+        Payments.Verify(p => p.Charge(Trip.CustomerId, 250m), Times.Once());
+    }
 }
