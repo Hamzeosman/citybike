@@ -6,7 +6,7 @@ namespace CityBike.Tests;
 public class TripServiceT4Tests : TripServiceTestBase
 {
     [Fact]
-    public void EndTrip_paymentSucceeds_SavesEndedTripWithPrice()
+    public void EndTrip_PaymentSucceeds_SavesEndedTripWithPrice()
     {
         GivenNow(TimeSpan.FromMinutes(1));
 
