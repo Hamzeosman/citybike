@@ -8,7 +8,7 @@ public class TripServiceT2Tests : TripServiceTestBase
   [Fact]
   public void EndTrip_AlreadyEnded_ReturnAlreadyEndedAndNotCharged()
   {
-    Trip.EndedAtUtc = DateTime.UtcNow + TimeSpan.FromMinutes(-10);
+    Trip.EndedAtUtc = Start + TimeSpan.FromMinutes(-10);
 
     var result = Service.EndTrip(Trip.Id);
 
