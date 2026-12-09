@@ -27,7 +27,7 @@ public class TripServiceT5Tests : TripServiceTestBase
         Assert.Equal(EndTripResult.PaymentFailed, result);
     }
 
-    [Fact(Skip = "Bugg 1: resan sparas som avslutad trots misslyckad betalning, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_PaymentFails_TripIsNotSavedAsEnded()
     {
         // Arrange
@@ -42,7 +42,7 @@ public class TripServiceT5Tests : TripServiceTestBase
         Trips.Verify(r => r.Save(It.Is<Trip>(t => t.EndedAtUtc != null)), Times.Never());
     }
 
-    [Fact(Skip = "Bugg 1: det går inte att försöka betala igen efter misslyckad betalning, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_PaymentFailsThenSucceeds_SecondAttemptCompletes()
     {
         // Arrange
@@ -72,7 +72,7 @@ public class TripServiceT5Tests : TripServiceTestBase
         Payments.Verify(p => p.Charge(Trip.CustomerId, PriceFor18Minutes), Times.Once());
     }
 
-    [Fact(Skip = "Bugg 2: undantag från betaltjänsten fångas inte och ger inte PaymentFailed, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_PaymentClientThrows_ReturnsPaymentFailedAndTripIsNotEnded()
     {
         // Arrange
