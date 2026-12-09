@@ -1,7 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
 using CityBike.Core;
 
 namespace CityBike.Api;
 
+[SuppressMessage("Performance", "CA1812:Avoid uninstantiated internal classes",
+    Justification = "Skapas av beroendeinjektionen via AddSingleton i Program.cs, vilket analysen inte kan se.")]
 internal sealed class InMemoryBikeRepository : IBikeRepository
 {
     private readonly List<Bike> _bikes = new()
