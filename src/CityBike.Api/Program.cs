@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using CityBike.Api;
 using CityBike.Core;
 
@@ -7,6 +8,8 @@ builder.Services.AddSingleton<PriceCalculator>();
 builder.Services.AddSingleton<IBikeRepository, InMemoryBikeRepository>();
 
 var app = builder.Build();
+
+string[] testCustomers = ["Anna Svensson", "Bo Karlsson"];
 
 app.MapGet("/api/price", (int seconds, PriceCalculator calculator) =>
 {
@@ -34,9 +37,11 @@ app.MapGet("/api/admin/customers", (HttpContext context) =>
         return Results.Unauthorized();
     }
 
-    return Results.Ok(new[] { "Anna Svensson", "Bo Karlsson" });
+    return Results.Ok(testCustomers);
 });
 
 app.Run();
 
+[SuppressMessage("Maintainability", "CA1515:Consider making public types internal",
+    Justification = "Program måste vara public för att WebApplicationFactory<Program> i CityBike.Api.Tests ska kunna starta API:et.")]
 public partial class Program { }

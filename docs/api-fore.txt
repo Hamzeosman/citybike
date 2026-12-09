@@ -1,0 +1,16 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+C:\Users\hamze\citybike\src\CityBike.Api\InMemoryBikeRepository.cs(5,14): warning CA1515: Because an application's API isn't typically referenced from outside the assembly, types can be made internal (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515) [C:\Users\hamze\citybike\src\CityBike.Api\CityBike.Api.csproj]
+C:\Users\hamze\citybike\src\CityBike.Api\Program.cs(42,22): warning CA1515: Because an application's API isn't typically referenced from outside the assembly, types can be made internal (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515) [C:\Users\hamze\citybike\src\CityBike.Api\CityBike.Api.csproj]
+C:\Users\hamze\citybike\src\CityBike.Api\Program.cs(37,23): warning CA1861: Prefer 'static readonly' fields over constant array arguments if the called method is called repeatedly and is not mutating the passed array (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1861) [C:\Users\hamze\citybike\src\CityBike.Api\CityBike.Api.csproj]
+  CityBike.Api -> C:\Users\hamze\citybike\src\CityBike.Api\bin\Debug\net10.0\CityBike.Api.dll
+
+Build succeeded.
+
+C:\Users\hamze\citybike\src\CityBike.Api\InMemoryBikeRepository.cs(5,14): warning CA1515: Because an application's API isn't typically referenced from outside the assembly, types can be made internal (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515) [C:\Users\hamze\citybike\src\CityBike.Api\CityBike.Api.csproj]
+C:\Users\hamze\citybike\src\CityBike.Api\Program.cs(42,22): warning CA1515: Because an application's API isn't typically referenced from outside the assembly, types can be made internal (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515) [C:\Users\hamze\citybike\src\CityBike.Api\CityBike.Api.csproj]
+C:\Users\hamze\citybike\src\CityBike.Api\Program.cs(37,23): warning CA1861: Prefer 'static readonly' fields over constant array arguments if the called method is called repeatedly and is not mutating the passed array (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1861) [C:\Users\hamze\citybike\src\CityBike.Api\CityBike.Api.csproj]
+    3 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.32

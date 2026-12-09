@@ -1,0 +1,7 @@
+root = true
+
+[*.cs]
+# CA1822: metoderna i AgeValidator, EmailValidator och PriceCalculator använder ingen instansdata.
+# Att göra dem statiska skulle kräva att alla tester och API:ets beroendeinjektion skrivs om,
+# för en stilvinst utan risk. Regeln visas därför som förslag i editorn men inte som varning.
+dotnet_diagnostic.CA1822.severity = suggestion

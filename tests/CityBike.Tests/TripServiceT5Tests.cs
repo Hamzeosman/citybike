@@ -1,0 +1,89 @@
+using CityBike.Core;
+using Moq;
+using Xunit;
+
+namespace CityBike.Tests;
+
+public class TripServiceT5Tests : TripServiceTestBase
+{
+    // 10 kr + 18 påbörjade minuter × 2,50 kr enligt P1 till P3
+    private const decimal PriceFor18Minutes = 55m;
+
+    public TripServiceT5Tests()
+    {
+        GivenNow(TimeSpan.FromMinutes(18));
+    }
+
+    [Fact]
+    public void EndTrip_PaymentFails_ReturnsPaymentFailed()
+    {
+        // Arrange
+        Payments.Setup(p => p.Charge(Trip.CustomerId, PriceFor18Minutes)).Returns(false);
+
+        // Act
+        EndTripResult result = Service.EndTrip(Trip.Id);
+
+        // Assert
+        Assert.Equal(EndTripResult.PaymentFailed, result);
+    }
+
+    [Fact]
+    public void EndTrip_PaymentFails_TripIsNotSavedAsEnded()
+    {
+        // Arrange
+        Payments.Setup(p => p.Charge(Trip.CustomerId, PriceFor18Minutes)).Returns(false);
+
+        // Act
+        Service.EndTrip(Trip.Id);
+
+        // Assert
+        Assert.Null(Trip.EndedAtUtc);
+        Assert.Null(Trip.Price);
+        Trips.Verify(r => r.Save(It.Is<Trip>(t => t.EndedAtUtc != null)), Times.Never());
+    }
+
+    [Fact]
+    public void EndTrip_PaymentFailsThenSucceeds_SecondAttemptCompletes()
+    {
+        // Arrange
+        Payments.SetupSequence(p => p.Charge(Trip.CustomerId, PriceFor18Minutes))
+            .Returns(false)
+            .Returns(true);
+
+        // Act
+        EndTripResult firstAttempt = Service.EndTrip(Trip.Id);
+        EndTripResult secondAttempt = Service.EndTrip(Trip.Id);
+
+        // Assert
+        Assert.Equal(EndTripResult.PaymentFailed, firstAttempt);
+        Assert.Equal(EndTripResult.Completed, secondAttempt);
+    }
+
+    [Fact]
+    public void EndTrip_PaymentFails_ChargesCustomerExactlyOnceWithCorrectAmount()
+    {
+        // Arrange
+        Payments.Setup(p => p.Charge(Trip.CustomerId, PriceFor18Minutes)).Returns(false);
+
+        // Act
+        Service.EndTrip(Trip.Id);
+
+        // Assert
+        Payments.Verify(p => p.Charge(Trip.CustomerId, PriceFor18Minutes), Times.Once());
+    }
+
+    [Fact]
+    public void EndTrip_PaymentClientThrows_ReturnsPaymentFailedAndTripIsNotEnded()
+    {
+        // Arrange
+        Payments.Setup(p => p.Charge(Trip.CustomerId, PriceFor18Minutes))
+            .Throws(new HttpRequestException("Betaltjänsten svarar inte"));
+
+        // Act
+        EndTripResult result = Service.EndTrip(Trip.Id);
+
+        // Assert
+        Assert.Equal(EndTripResult.PaymentFailed, result);
+        Assert.Null(Trip.EndedAtUtc);
+    }
+}
