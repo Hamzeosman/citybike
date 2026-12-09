@@ -2,7 +2,7 @@ using CityBike.Core;
 
 namespace CityBike.Api;
 
-public class InMemoryBikeRepository : IBikeRepository
+internal sealed class InMemoryBikeRepository : IBikeRepository
 {
     private readonly List<Bike> _bikes = new()
     {
