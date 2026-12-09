@@ -1,5 +1,3 @@
-using System.Linq.Expressions;
-
 namespace CityBike.Core;
 
 public class TripService
@@ -43,7 +41,6 @@ public class TripService
             {
                 decimal price = _priceCalculator.Calculate(seconds);
                 bool paid = _payments.Charge(trip.CustomerId, price);
-
                 if (paid)
                 {
                     trip.EndedAtUtc = now;
