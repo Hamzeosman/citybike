@@ -7,6 +7,7 @@ Allvar: Hög
 Status: öppen
 Beskrivning: När betalningen misslyckas returneras PaymentFailed, men resan har redan fått sluttid och pris. Ett nytt försök ger därför AlreadyEnded i stället för att ta betalt, så kunden kan aldrig debiteras för resan.
 Tester: EndTrip_PaymentFails_TripIsNotSavedAsEnded och EndTrip_PaymentFailsThenSucceeds_SecondAttemptCompletes i TripServiceT5Tests (markerade med Skip).
+Fix: Commit #e579edda777994060868cc1fda39649676ca3f59
 
 ## F2: Undantag från betaltjänsten ger krasch i stället för PaymentFailed
 Regel: T5 (tolkning: ett undantag från betaltjänsten räknas som en misslyckad betalning)
