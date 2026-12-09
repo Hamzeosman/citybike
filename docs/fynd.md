@@ -28,6 +28,6 @@ Tester: EndTrip_StopTimeBeforeStartTime_ReturnsInvalidTrip och EndTrip_StopTimeB
 Regel: T3
 Hittat av: Joel Lindström
 Allvar: Medel
-Status: öppen
+Status: fixad
 Beskrivning: En påbörjad sekund på en påbörjad minut (t.ex 60.1 sekunder) ska räknas som en ny påbörjad minut och debitera för två minuter. På grund av att TripService trunkerar tiden till heltal genom type casting och utan någon avrundning så räknas inte decimaltecknen med.
 Tester: EndTrip_PartialSecondStarted_CountsAsNewStartedMinute
