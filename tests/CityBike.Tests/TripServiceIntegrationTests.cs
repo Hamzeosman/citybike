@@ -39,7 +39,7 @@ public class TripServiceIntegrationTests
     Assert.Equal(1, _payments.Calls);
   }
 
-  [Fact(Skip = "Bugg 1: det går inte att försöka betala igen efter misslyckad betalning, se docs/fynd.md")]
+  [Fact]
   public void EndTrip_FirstPaymentFails_SecondPaymentSucceeds_ReturnsCompleted()
   {
     _payments.Succeeds = false;

@@ -1,5 +1,3 @@
-using System.Linq.Expressions;
-
 namespace CityBike.Core;
 
 public class TripService
@@ -39,17 +37,24 @@ public class TripService
 
             DateTime now = _clock.UtcNow;
             int seconds = (int)Math.Ceiling((now - trip.StartedAtUtc).TotalSeconds);
-            decimal price = _priceCalculator.Calculate(seconds);
-            bool paid = _payments.Charge(trip.CustomerId, price);
-
-            if (paid)
+            try
             {
-                trip.EndedAtUtc = now;
-                trip.Price = price;
-                _trips.Save(trip);
-            }
+                decimal price = _priceCalculator.Calculate(seconds);
+                bool paid = _payments.Charge(trip.CustomerId, price);
+                if (paid)
+                {
+                    trip.EndedAtUtc = now;
+                    trip.Price = price;
+                    _trips.Save(trip);
+                }
 
-            return paid ? EndTripResult.Completed : EndTripResult.PaymentFailed;
+                return paid ? EndTripResult.Completed : EndTripResult.PaymentFailed;
+            }
+            catch (ArgumentOutOfRangeException e)
+            {
+                Console.WriteLine("Error vid prisuträkning: " + e);
+                return EndTripResult.InvalidTrip;
+            }
         }
         catch (HttpRequestException e)
         {
