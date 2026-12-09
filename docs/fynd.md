@@ -16,6 +16,7 @@ Allvar: Hög
 Status: öppen
 Beskrivning: Om IPaymentClient.Charge kastar ett undantag, till exempel när betaltjänsten inte svarar, fångas det inte i TripService utan går vidare till anroparen. Kunden får inget tydligt besked, och eftersom resan redan har sparats som avslutad (F1) står den kvar som avslutad men obetald.
 Tester: EndTrip_PaymentClientThrows_ReturnsPaymentFailedAndTripIsNotEnded i TripServiceT5Tests (markerat med Skip).
+Fix: Commit #51e3d5c895d6a30007f55838093fec2799e4b882
 
 ## F3: Sluttid före starttid ger inte InvalidTrip
 Regel: T6
