@@ -72,7 +72,7 @@ public class TripServiceT5Tests : TripServiceTestBase
         Payments.Verify(p => p.Charge(Trip.CustomerId, PriceFor18Minutes), Times.Once());
     }
 
-    [Fact(Skip = "Bugg 2: undantag från betaltjänsten fångas inte och ger inte PaymentFailed, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_PaymentClientThrows_ReturnsPaymentFailedAndTripIsNotEnded()
     {
         // Arrange

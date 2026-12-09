@@ -1,3 +1,5 @@
+using System.Linq.Expressions;
+
 namespace CityBike.Core;
 
 public class TripService
@@ -21,30 +23,38 @@ public class TripService
 
     public EndTripResult EndTrip(int tripId)
     {
-        Trip? trip = _trips.GetById(tripId);
-
-        if (trip is null)
+        try
         {
-            return EndTripResult.TripNotFound;
-        }
+            Trip? trip = _trips.GetById(tripId);
 
-        if (trip.EndedAtUtc is not null)
+            if (trip is null)
+            {
+                return EndTripResult.TripNotFound;
+            }
+
+            if (trip.EndedAtUtc is not null)
+            {
+                return EndTripResult.AlreadyEnded;
+            }
+
+            DateTime now = _clock.UtcNow;
+            int seconds = (int)Math.Ceiling((now - trip.StartedAtUtc).TotalSeconds);
+            decimal price = _priceCalculator.Calculate(seconds);
+            bool paid = _payments.Charge(trip.CustomerId, price);
+
+            if (paid)
+            {
+                trip.EndedAtUtc = now;
+                trip.Price = price;
+                _trips.Save(trip);
+            }
+
+            return paid ? EndTripResult.Completed : EndTripResult.PaymentFailed;
+        }
+        catch (HttpRequestException e)
         {
-            return EndTripResult.AlreadyEnded;
+            Console.WriteLine("Error vid betalning: " + e);
+            return EndTripResult.PaymentFailed;
         }
-
-        DateTime now = _clock.UtcNow;
-        int seconds = (int)Math.Ceiling((now - trip.StartedAtUtc).TotalSeconds);
-        decimal price = _priceCalculator.Calculate(seconds);
-        bool paid = _payments.Charge(trip.CustomerId, price);
-
-        if (paid)
-        {
-            trip.EndedAtUtc = now;
-            trip.Price = price;
-            _trips.Save(trip);
-        }
-
-        return paid ? EndTripResult.Completed : EndTripResult.PaymentFailed;
     }
 }
